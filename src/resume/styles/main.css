@@ -1,0 +1,161 @@
+@import url("./_tailwind.css");
+@import url("./_colors.css");
+@import url("./_theme.css");
+@import url("./_fonts.css");
+
+* {
+  @apply border-border/50;
+}
+
+html {
+  color-scheme: dark;
+}
+
+:root {
+  /* Top-to-bottom gradient: red → warm mid → orange */
+  --rr-gradient-angle: 180deg;
+}
+
+body {
+  background: white;
+  color: #000000;
+  background-attachment: fixed;
+}
+
+/* Global gradient utility (reusable across pages) */
+.rr-gradient {
+  background: white;
+}
+
+/* Artboard rendering helpers (kept here so builder preview works standalone) */
+/* Do not lock global page scrolling here; chat route manages its own scroll lock. */
+
+/* (Orbs and noise removed – pure gradient only) */
+
+#root {
+  @apply antialiased;
+}
+
+[data-page].hide-icons .ph {
+  @apply hidden;
+}
+
+[data-page].underline-links a {
+  @apply underline underline-offset-2;
+}
+
+/* Artboard layout helpers (used by templates) */
+.p-custom {
+  padding: var(--margin);
+}
+.px-custom {
+  padding-left: var(--margin);
+  padding-right: var(--margin);
+}
+.py-custom {
+  padding-top: var(--margin);
+  padding-bottom: var(--margin);
+}
+.pt-custom {
+  padding-top: var(--margin);
+}
+.pr-custom {
+  padding-right: var(--margin);
+}
+.pb-custom {
+  padding-bottom: var(--margin);
+}
+.pl-custom {
+  padding-left: var(--margin);
+}
+
+/* Artboard paper: make resume theme (Text Color) apply consistently inside the sheet */
+[data-page] {
+  color: var(--color-foreground);
+  line-height: var(--line-height);
+}
+
+/* Tailwind alpha text utilities (e.g. `text-foreground/60`) use `--tw-text-opacity`.
+   When user picks a Text Color (e.g. #000000), they expect solid text — keep this scoped to the paper. */
+[data-page],
+[data-page] * {
+  --tw-text-opacity: 1 !important;
+}
+
+/* Tailwind Typography (`prose-*`) sets palette variables on the `.prose` element (and `prose-invert` in dark mode).
+   Override both normal and invert variables so rich-text sub-content follows the selected Text Color. */
+[data-page] .wysiwyg,
+[data-page] .prose {
+  color: var(--color-foreground) !important;
+
+  --tw-prose-body: var(--color-foreground) !important;
+  --tw-prose-headings: var(--color-foreground) !important;
+  --tw-prose-lead: var(--color-foreground) !important;
+  --tw-prose-links: var(--color-foreground) !important;
+  --tw-prose-bold: var(--color-foreground) !important;
+  --tw-prose-counters: var(--color-foreground) !important;
+  --tw-prose-bullets: var(--color-foreground) !important;
+  --tw-prose-hr: var(--color-foreground) !important;
+  --tw-prose-quotes: var(--color-foreground) !important;
+  --tw-prose-quote-borders: var(--color-foreground) !important;
+  --tw-prose-captions: var(--color-foreground) !important;
+  --tw-prose-code: var(--color-foreground) !important;
+  --tw-prose-pre-code: var(--color-foreground) !important;
+  --tw-prose-pre-bg: transparent !important;
+
+  --tw-prose-invert-body: var(--color-foreground) !important;
+  --tw-prose-invert-headings: var(--color-foreground) !important;
+  --tw-prose-invert-lead: var(--color-foreground) !important;
+  --tw-prose-invert-links: var(--color-foreground) !important;
+  --tw-prose-invert-bold: var(--color-foreground) !important;
+  --tw-prose-invert-counters: var(--color-foreground) !important;
+  --tw-prose-invert-bullets: var(--color-foreground) !important;
+  --tw-prose-invert-hr: var(--color-foreground) !important;
+  --tw-prose-invert-quotes: var(--color-foreground) !important;
+  --tw-prose-invert-quote-borders: var(--color-foreground) !important;
+  --tw-prose-invert-captions: var(--color-foreground) !important;
+  --tw-prose-invert-code: var(--color-foreground) !important;
+  --tw-prose-invert-pre-code: var(--color-foreground) !important;
+  --tw-prose-invert-pre-bg: transparent !important;
+  --tw-prose-invert-th-borders: var(--color-foreground) !important;
+  --tw-prose-invert-td-borders: var(--color-foreground) !important;
+}
+
+/* Ensure rich text respects the line-height slider (Typography → Line Height) */
+[data-page] .wysiwyg :is(p, li, ul, ol, blockquote, pre) {
+  line-height: var(--line-height) !important;
+}
+
+.wysiwyg {
+  @apply prose prose-sm prose-zinc max-w-none dark:prose-invert prose-headings:mb-2 prose-headings:mt-0 prose-p:mb-2 prose-p:mt-0 prose-p:leading-normal prose-a:break-all prose-ol:mb-2 prose-ol:mt-0 prose-ul:mb-2 prose-ul:mt-0 prose-li:mb-2 prose-li:mt-0 prose-li:leading-normal prose-img:mb-2 prose-img:mt-0 prose-hr:mb-2 prose-hr:mt-0;
+}
+
+/* Liquid glass card effect for panels (Basics, Summary, etc.)
+   Based on Final V2.html glass-panel: translucent white, rim lighting on top/left edges, strong blur */
+.liquid-glass {
+  position: relative;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(40px) saturate(120%);
+  -webkit-backdrop-filter: blur(40px) saturate(120%);
+  /* Rim lighting: lighter top/left simulate light source, darker right/bottom for depth */
+  border-top: 1px solid rgba(255, 255, 255, 0.8);
+  border-left: 1px solid rgba(255, 255, 255, 0.6);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(255, 255, 255, 0.4), transparent 50%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 40%);
+  opacity: 0.9;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}

@@ -1,0 +1,79 @@
+/* Theme */
+@layer base {
+  :root {
+    /* Base background (page): White */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --border: 0 0% 100% / 0.12;
+
+    /* Accents - Primary accent */
+    --primary: 0 53% 56%; /* #cb5454 */
+    --primary-accent: 0 53% 56% / 0.25;
+    --primary-foreground: 0 0% 100%;
+
+    /* Glass surfaces */
+    --secondary: 0 0% 100% / 0.75; /* rgba(255,255,255,0.75) */
+    --secondary-accent: 0 0% 100% / 0.75; /* rgba(255,255,255,0.75) */
+    --secondary-foreground: 0 0% 0%;
+
+    /* Error */
+    --error: var(--rose-500);
+    --error-accent: var(--rose-400);
+    --error-foreground: var(--rose-50);
+
+    /* Warning */
+    --warning: var(--amber-500);
+    --warning-accent: var(--amber-400);
+    --warning-foreground: var(--amber-50);
+
+    /* Info */
+    --info: var(--sky-500);
+    --info-accent: var(--sky-400);
+    --info-foreground: var(--sky-50);
+
+    /* Success */
+    --success: var(--emerald-500);
+    --success-accent: var(--emerald-400);
+    --success-foreground: var(--emerald-50);
+
+    /* Glow */
+    --glow-color: 271 91% 65.1%; /* #a855f7 */
+  }
+
+  .dark {
+    /* Keep dark mode aligned with warm light theme baseline */
+    --background: 36 80% 97%;
+    --foreground: 0 0% 0%;
+    --border: 0 0% 100% / 0.12;
+
+    --primary: 0 53% 56%;
+    --primary-accent: 0 53% 56% / 0.25;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 100% / 0.75;
+    --secondary-accent: 0 0% 100% / 0.75;
+    --secondary-foreground: 0 0% 0%;
+
+    /* Error */
+    --error: var(--rose-700);
+    --error-accent: var(--rose-800);
+    --error-foreground: var(--rose-50);
+
+    /* Warning */
+    --warning: var(--amber-700);
+    --warning-accent: var(--amber-800);
+    --warning-foreground: var(--amber-50);
+
+    /* Info */
+    --info: var(--sky-700);
+    --info-accent: var(--sky-800);
+    --info-foreground: var(--sky-50);
+
+    /* Success */
+    --success: var(--emerald-700);
+    --success-accent: var(--emerald-800);
+    --success-foreground: var(--emerald-50);
+
+    --glow-color: 271 91% 65.1%;
+  }
+}
